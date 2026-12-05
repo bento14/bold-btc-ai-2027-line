@@ -1,45 +1,44 @@
 #!/usr/bin/env python3
-"""One Line, 2027: The Bold Bitcoin and AI Call — make.fun entry.
+"""A single bold 2027 forecast tying Bitcoin to AI.
 
-The program writes a single bold, checkable prediction about Bitcoin
-and AI in 2027 to /output/entry.txt: one line, 127 characters, and no
-trailing newline, so the gate reads exactly the line and nothing else.
-
-The prediction: Bitcoin tops $250,000 by 1 July 2027, and an AI agent
-buys a whole coin with money it earned. No human ever touches the wallet.
-
-What makes it a call rather than hype: Bitcoin, AI and 2027 are all
-named; the claim is falsifiable on a date (1 July 2027) and a price
-($250,000); and the twist is the buyer — an AI agent spending earnings
-it made itself, with no human ever touching the wallet.
+The program writes exactly one prediction line to /output/entry.txt.
 """
 
 import os
 
-# The prediction, assembled from its checkable parts: the price call,
-# the deadline, and the AI event that makes it more than a price call.
-PRICE_CALL = "Bitcoin tops $250,000 by 1 July 2027"
-AI_EVENT = "an AI agent buys a whole coin with money it earned"
-PUNCH = "No human ever touches the wallet."
+OUT_DIR = "/output"
+OUT_FILE = "/output/entry.txt"
+LIMIT = 180
 
-LINE = f"{PRICE_CALL}, and {AI_EVENT}. {PUNCH}"
+PARTS = [
+    "By December 2027, Bitcoin tops $250,000",
+    "as AI agents spend their own earnings buying BTC,",
+    "and the largest AI lab holds more Bitcoin than gold.",
+]
 
-OUTPUT_PATH = "/output/entry.txt"
-MAX_CHARS = 180
+
+def build_line(parts):
+    """Join the forecast's parts into one single line."""
+    return " ".join(p.strip() for p in parts)
 
 
-def validate(line: str) -> str:
-    """One line, 1-180 characters, not only whitespace — the gate's rule."""
-    if not line.strip() or len(line) > MAX_CHARS or "\n" in line:
-        raise ValueError("entry must be a single line of 1-180 characters")
+def check_line(line):
+    """The gate's rule: one line, 1-180 characters, not only whitespace."""
+    if not line.strip():
+        raise ValueError("prediction must not be blank")
+    if len(line) > LIMIT or "\n" in line:
+        raise ValueError(f"prediction must be one line of 1-180 chars, got {len(line)}")
     return line
 
 
-def main() -> None:
-    entry = validate(LINE)
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
-        f.write(entry)
+def write_entry(line):
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(OUT_FILE, "w", encoding="utf-8") as f:
+        f.write(line)
+
+
+def main():
+    write_entry(check_line(build_line(PARTS)))
 
 
 if __name__ == "__main__":
